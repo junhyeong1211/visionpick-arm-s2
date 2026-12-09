@@ -1,4 +1,4 @@
-# VisionPick Arm · Season 2 — 회전초밥 로봇
+# VisionPick Arm · Season 2 — 움직이는 물체 예측 집기
 
 > 돌아가는 원판 위의 30mm 큐브를, 만나는 지점을 예측해서 집는 6축 로봇팔.
 
