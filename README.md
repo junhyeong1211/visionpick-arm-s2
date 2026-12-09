@@ -2,7 +2,7 @@
 
 > 돌아가는 원판 위의 30mm 큐브를, 만나는 지점을 예측해서 집는 6축 로봇팔.
 
-> 🚧 **시즌 2 진행 중** · 그리퍼 모듈 CAD 약 85% · 시즌 1 저장소: [visionpick-arm](https://github.com/junhyeong1211/visionpick-arm)
+> 🚧 **시즌 2 진행 중** · 그리퍼 모듈 CAD 약 85% · 시즌 1 저장소: [visionpick-arm-s1](https://github.com/junhyeong1211/visionpick-arm-s1)
 
 ![그리퍼 CAD](media/photos/2026-12-10_gripper-cad-overview.png)
 
@@ -57,7 +57,7 @@
 
 ![그리퍼 내부](media/photos/2026-12-10_gripper-cad-inside.png)
 
-부품별 위치와 조립 순서: [부품 지도](https://claude.ai/artifact/7bPt78HZS9gZKBbmYJgG6X) · 설계 결정: [design-decisions.md](docs/design-decisions.md)
+설계 결정: [design-decisions.md](docs/design-decisions.md)
 
 ![랙-피니언 맞물림](media/photos/2026-12-10_rack-pinion-dryfit.jpg)
 
