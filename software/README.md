@@ -6,7 +6,11 @@
 |---|---|---|
 | [`01_gripper/`](01_gripper/) | 그리퍼 단독 구동, 촬영용 동작, 힘 올리기 시험 | 동작 확인 (12/20) |
 | [`02_teaching/`](02_teaching/) | 손으로 가르친 자세 재생, 성공률 기록 | 동작 확인 (12/22) |
-| `03_moveit/` | ROS 2 Jazzy + MoveIt 2 연동 | 예정 |
+| [`03_lime/`](03_lime/) | 카메라로 찾아 집기, 음성 대화, 크리스마스 공연 | 동작 확인 (12/25) |
+| [`04_face/robot_face/`](04_face/robot_face/) | 얼굴 모듈 펌웨어 v0.2 (ESP32-S3) | 동작 확인 |
+| [`05_turntable/disc_motor/`](05_turntable/disc_motor/) | 원판 모터 펌웨어 (ESP32 + TMC2209) | 2 rpm 확인 (12/27) |
+| `06_predict/` | 원판 각도 추적과 예측 집기 | 예정 |
+| `07_moveit/` | ROS 2 Jazzy + MoveIt 2 연동 | 예정 |
 
 ## 01_gripper/gripper_film.py
 
@@ -54,3 +58,11 @@ python pick.py play       # 보통 속도
 | 기록 | 시각, 배속, 벌림, 부하, 성공 여부를 CSV로 저장 |
 
 한계: 관절 각도만 외우므로 물체나 받침이 움직이면 빗나간다. 힘은 토크 제한 값이며 로드셀로 검증하지 않았다. 시험 결과는 [EXP-010](../docs/experiments.md#exp-010).
+
+## 04_face/robot_face
+
+Arduino IDE: **ESP32S3 Dev Module**, USB CDC On Boot: Enabled, Flash 4MB, 라이브러리 LovyanGFX. 시리얼 115200으로 `idle`, `find`, `ok`, `no`, `vol 0~100`, `pcm 바이트수`(목소리)를 받는다.
+
+## 05_turntable/disc_motor
+
+Arduino IDE: **ESP32 Dev Module**. 시리얼 115200으로 숫자를 보내면 원판이 1분에 그만큼 돈다. 명령은 [turntable.md](../docs/turntable.md#구동).
