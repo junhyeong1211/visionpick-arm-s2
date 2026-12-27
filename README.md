@@ -55,6 +55,10 @@
 
 ## 2. 동작 방식 (계획)
 
+<img src="media/photos/2026-12-27_setup-with-camera.jpg" alt="로봇팔, 원판, 배선 상자, 스탠드에 단 카메라" width="520">
+
+*스탠드에 단 웹캠(오른쪽 위)이 원판을 내려다본다. 오른쪽 아래는 원판 모터와 배선 상자.*
+
 1. 원판이 일정 속도로 회전하고, 위에 단 카메라가 원판의 색 점을 따라가 각도를 시각과 함께 기록한다. (AS5600 센서 계획에서 변경, [D-025](docs/design-decisions.md))
 2. 같은 카메라가 큐브 위치를 찾고, 원판 각도로 미래 위치를 예측한다.
 3. 팔이 만남 지점으로 먼저 이동해 기다린다.
@@ -100,7 +104,7 @@
 
 | 전체 배치 | 스프링 거치대 |
 |---|---|
-| <img src="media/photos/2026-12-27_turntable-overview.jpg" alt="로봇팔, 원판, 모터 배치" width="260"> | <img src="media/photos/2026-12-27_spring-mount.jpg" alt="스프링 거치대에 단 모터" width="420"> |
+| <img src="media/photos/2026-12-27_turntable-overview.jpg" alt="로봇팔, 원판, 모터 배치" width="260"> | <img src="media/photos/2026-12-27_spring-mount-top.jpg" alt="위에서 본 스프링 거치대" width="420"> |
 
 Ø340 MDF 원판을 300 mm 베어링 링에 얹고, 거꾸로 매단 NEMA17이 Ø40 고무바퀴로 가장자리를 민다. 감속비 8.5 : 1이라 원판 2 rpm은 모터 17 rpm이다.
 

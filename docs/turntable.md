@@ -42,9 +42,9 @@
 
 ## 스프링 거치대
 
-| 설계 (CAD) | 실물 (12/27) |
-|---|---|
-| ![](../media/photos/2026-12-26_spring-mount-cad.png) | ![](../media/photos/2026-12-27_spring-mount.jpg) |
+| 설계 (CAD) | 위에서 본 실물 | 단 모습 |
+|---|---|---|
+| ![](../media/photos/2026-12-26_spring-mount-cad.png) | ![](../media/photos/2026-12-27_spring-mount-top.jpg) | ![](../media/photos/2026-12-27_spring-mount.jpg) |
 
 **왜 필요했나:** 원판 중심과 링 중심이 조금 어긋나, 돌 때마다 가장자리가 나왔다 들어갔다 한다. 모터를 꽉 고정하면 나온 곳에서는 원판을 밀어내고, 들어간 곳에서는 바퀴가 뜬다 ([EXP-012](experiments.md#exp-012)).
 
@@ -62,6 +62,7 @@
 | 크기 | 82.7 × 68 × 37 mm | CAD |
 | 미는 힘 | 1 mm당 약 2.5 N | 계산, **실측 안 함** |
 | 처음 누르는 양 | 1 mm (약 2.5 N) | 설계 |
+| 실제로 눌린 양 | 약 2 mm (위 사진의 원판 각도에서) | 사진 어림, 자로 재지 않음 |
 
 파일: [spring_mount.stl](../cad/print/turntable/spring_mount.stl)
 
@@ -99,7 +100,9 @@
 
 ## 배선 상자
 
-![배선 상자와 원판](../media/photos/2026-12-27_turntable-top.jpg)
+| 닫은 모습 | 안쪽 |
+|---|---|
+| ![](../media/photos/2026-12-27_turntable-top.jpg) | ![](../media/photos/2026-12-27_wiring-box-inside.jpg) |
 
 ESP32와 드라이버 보드를 안에 넣고 뚜껑에 ON/OFF 스위치를 단다. 135 × 103 × 47 mm이고 상자는 나사 없이 조립한다. 처음에는 비상정지 버튼 자리였지만 바꿨다 ([D-032](design-decisions.md)). 12/26에 조립해 모터가 도는 것까지 확인했다. 닫은 상자 안의 온도는 재지 않았다.
 
