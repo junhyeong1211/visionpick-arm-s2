@@ -6,7 +6,7 @@
 
 | 멈춘 원판에서 집기 (10/10) | 도는 원판 (12/27) |
 |---|---|
-| <img src="media/photos/2026-12-25_disc-grip-side.jpg" alt="원판 위 큐브를 집는 모습" width="420"> | <img src="media/videos/2026-12-27_turntable-spin.gif" alt="큐브를 올린 원판이 도는 모습" width="260"> |
+| <img src="media/videos/2026-12-25_camera-pick.gif" alt="카메라로 찾은 큐브를 집어 옮기는 모습" width="324"> | <img src="media/videos/2026-12-27_turntable-spin.gif" alt="큐브를 올린 원판이 도는 모습" width="260"> |
 
 **TL;DR**
 - 팔은 오픈소스 **SO-101** follower 설계를 바탕으로 조립했다. 서보는 STS3215 12V 8개(예비 2개 포함).
