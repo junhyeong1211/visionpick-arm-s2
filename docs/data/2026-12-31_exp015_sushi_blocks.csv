@@ -1,0 +1,9 @@
+﻿mode,rpm,block,size_mm,x_mm,y_mm,r_cm,skew_deg,grip_open,grip_load_permille,touch_s,error_mm,robot,user_view
+still,0,1,52x30x28,242,-49,6.4,18,1.2,64,1.6,,ok,이상적
+still,0,2,52x34x28,234,73,5.9,-42,2.1,104,1.7,,ok,이상적
+still,0,3,52x30x22,189,13,5.5,52,0.7,44,1.6,,miss,이상적
+still,0,4,44x30x28,242,-46,6.1,-23,1.2,64,1.6,,ok,이상적
+spinning,2,1,52x30x28,,,,,,,,-7.6,ok,성공
+spinning,2,2,52x34x28,,,,,,,,,ok,성공
+spinning,2,3,52x30x22,,,,,,,,4.4,ok,성공
+spinning,2,4,44x30x28,,,,,,,,-1.0,ok,성공

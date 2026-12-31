@@ -6,11 +6,10 @@
 |---|---|---|
 | [`01_gripper/`](01_gripper/) | 그리퍼 단독 구동, 촬영용 동작, 힘 올리기 시험 | 동작 확인 (12/20) |
 | [`02_teaching/`](02_teaching/) | 손으로 가르친 자세 재생, 성공률 기록 | 동작 확인 (12/22) |
-| [`03_lime/`](03_lime/) | 카메라로 찾아 집기, 음성 대화, 크리스마스 공연 | 동작 확인 (12/25) |
+| [`03_lime/`](03_lime/) | 카메라로 찾아 집기, 예측해서 도는 물체 집기, 음성 대화 | 2 rpm 큐브 21/21, 블록 4/4 (12/31) |
 | [`04_face/robot_face/`](04_face/robot_face/) | 얼굴 모듈 펌웨어 v0.2 (ESP32-S3) | 동작 확인 |
 | [`05_turntable/disc_motor/`](05_turntable/disc_motor/) | 원판 모터 펌웨어 (ESP32 + TMC2209) | 2 rpm 확인 (12/27) |
-| `06_predict/` | 원판 각도 추적과 예측 집기 | 예정 |
-| `07_moveit/` | ROS 2 Jazzy + MoveIt 2 연동 | 예정 |
+| `07_moveit/` | ROS 2 Jazzy + MoveIt 2 연동 | 시즌 3 예정 |
 
 ## 01_gripper/gripper_film.py
 

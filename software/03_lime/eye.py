@@ -1,7 +1,7 @@
 """라임이 눈: C920으로 물건을 찾아 로봇 좌표로 바꾼다.  화면은 브라우저 http://localhost:8000
   python eye.py see           화면만 보기 (카메라 자리 맞출 때)
-  python eye.py calib 큐브     로봇이 큐브를 9곳에 놓아 보며 눈을 맞춘다
-  python eye.py finish 큐브    전에 본 9곳을 그대로 쓰고, 한 곳만 확인해서 마무리한다
+  python eye.py calib 큐브     로봇이 큐브를 15곳에 놓아 보며 눈을 맞춘다
+  python eye.py finish 큐브    전에 본 곳들을 그대로 쓰고, 한 곳만 확인해서 마무리한다
   python eye.py learn 귤      물건의 색을 다시 배우기 (조명이 바뀌었을 때)
   python eye.py pick 귤 1.0   흰 선 안 아무 데나 놓은 물건 집기
 """
@@ -104,6 +104,17 @@ def find(img, look, area=None, skip=()):
             best, score = (x, y, deg, (w + d) / 2, c), size
     return best
 
+VIEW = """<!doctype html><meta charset=utf-8><title>라임이 눈</title>
+<body style="margin:0;background:#111;color:#fff;font:20px sans-serif">
+<canvas id=c width=1280 height=720 style="display:block;margin:auto;max-width:100%;max-height:100vh"></canvas>
+<div id=t style="position:fixed;top:12px;left:12px;background:#000;padding:4px 10px"></div>
+<script>
+const im = new Image(), g = c.getContext("2d"), next = () => { im.src = "/shot?" + Date.now() }
+im.onload = () => { g.drawImage(im, 0, 0, c.width, c.height); t.textContent = ""; setTimeout(next, 25) }
+im.onerror = () => { t.textContent = "프로그램이 꺼져 있어요. 켜면 저절로 다시 나와요"; setTimeout(next, 500) }
+next()
+</script>"""
+
 class Camera:
     def __init__(self, focus=None):
         cams = sorted(glob.glob("/dev/v4l/by-id/*video-index0"))
@@ -156,18 +167,20 @@ class Camera:
     def serve(self):
         cam = self
         class Page(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
             def log_message(self, *a): pass
             def do_GET(self):
-                self.send_response(200)
-                self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=f")
-                self.end_headers()
+                shot = self.path.startswith("/shot")           # 사진을 한 장씩 준다. 한 장이 깨져도 다음 장이 바로 나온다
+                body = (cam.jpg if cam.alive else None) if shot else VIEW.encode()
                 try:
-                    while cam.alive:
-                        if cam.jpg:
-                            self.wfile.write(b"--f\r\nContent-Type: image/jpeg\r\n\r\n" + cam.jpg + b"\r\n")
-                        time.sleep(0.04)
+                    self.send_response(200 if body else 503)
+                    self.send_header("Content-Type", "image/jpeg" if shot else "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body or b"")))
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(body or b"")
                 except OSError:
-                    pass
+                    self.close_connection = True
         try:
             s = ThreadingHTTPServer(("127.0.0.1", 8000), Page)
             s.daemon_threads = True
@@ -350,7 +363,7 @@ def touch(arm):
     return floor
 
 def calib(name, quick=False):
-    """로봇이 스스로 자리를 잡고, 큐브를 9곳에 놓아 보며 카메라와 짝짓는다. 티칭은 필요 없다"""
+    """로봇이 스스로 자리를 잡고, 큐브를 15곳에 놓아 보며 카메라와 짝짓는다. 티칭은 필요 없다"""
     from arm import Arm, Halt, OPEN, FILE
     arm, cam = Arm(), None
     try:
@@ -371,8 +384,8 @@ def calib(name, quick=False):
             z = floor + gap
             home = plan(np.array([X0 + r0, 0.0]), z, yaw, t)
             spots = []
-            for i, r in enumerate((r0 - 0.03, r0, r0 + 0.03)):
-                for da in ((-20, 0, 20) if i % 2 == 0 else (20, 0, -20)):
+            for i, (r, w) in enumerate(((0.15, 20), (0.185, 24), (0.22, 26))):      # 큐브가 원판 끝에 걸리지 않는 곳만
+                for da in np.array((-w, -w / 2, 0, w / 2, w)) * (1 if i % 2 == 0 else -1):
                     a = np.radians(da)
                     p = np.array([X0 + r * np.cos(a), r * np.sin(a)])
                     g, up = plan(p, z, yaw, t), plan(p, z + 0.002, yaw, t)       # 놓을 때는 2mm 위에서
@@ -506,7 +519,7 @@ def calib(name, quick=False):
             miss = float(np.linalg.norm(warp(H, uv[0])[0] - xy[0]))
             print(f"\n전에 본 것과 비교: {miss:.1f}mm 차이")
             if miss > 8:
-                print("  많이 다릅니다. 카메라가 움직인 것 같아요. python eye.py calib 큐브 로 9곳을 다시 봐 주세요")
+                print("  많이 다릅니다. 카메라가 움직인 것 같아요. python eye.py calib 큐브 로 처음부터 다시 봐 주세요")
                 return
             ang = [None] * len(before["uv"]) + ang
             uv, xy = [*before["uv"], *uv], [*before["xy"], *xy]
